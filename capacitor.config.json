@@ -1,0 +1,10 @@
+{
+  "appId": "sa.bukayriyah.chemlab.shared",
+  "appName": "Chem Lab",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0f6b4f" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "launchAutoHide": true, "backgroundColor": "#0f6b4f", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": false, "style": "DARK", "backgroundColor": "#0b5040" }
+  }
+}

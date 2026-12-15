@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f6b4f">
+<title>Chem Lab</title>
+<!--
+  تطبيق Android لـ CHEMISTRY LAB MANAGEMENT – النسخة المشتركة
+  يفتح الصفحة المشتركة على claude.ai داخل Chrome (Custom Tab)، فيبقى تسجيل الدخول محفوظاً
+  وتظهر نفس البيانات لجميع الموظفين مباشرة.
+  لتغيير الرابط: عدّل APP_URL بالأسفل ثم أعد البناء.
+-->
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:'Segoe UI',Roboto,Tahoma,Arial,sans-serif;color:#fff;background:linear-gradient(160deg,#0b5040,#13805e 60%,#1a9a6f);display:grid;place-items:center;padding:24px;text-align:center}
+  .card{max-width:380px;width:100%}
+  .logo{width:84px;height:84px;border-radius:24px;margin:0 auto 14px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  h1{font-size:21px;letter-spacing:.5px;margin:6px 0}
+  p{margin:4px 0;opacity:.88;font-size:14px;line-height:1.6}
+  button{width:100%;min-height:52px;border:0;border-radius:14px;font:700 16px inherit;cursor:pointer;margin-top:12px}
+  .pri{background:#fff;color:#0b5040;margin-top:26px}
+  .sec{background:rgba(255,255,255,.16);color:#fff}
+  .note{margin-top:18px;font-size:12px;opacity:.75}
+  .spin{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;margin:20px auto 0;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <h1>CHEMISTRY LAB MANAGEMENT</h1>
+  <p>مستشفى البكيرية العام – المختبر – قسم الكيمياء</p>
+  <div id="loading" class="spin"></div>
+  <div id="actions" class="hidden">
+    <button class="pri" id="open">فتح التطبيق</button>
+    <button class="sec" id="exit">خروج</button>
+  </div>
+  <p class="note">البيانات مشتركة ومحدّثة لحظياً لجميع الموظفين.<br>يتطلب اتصال إنترنت وحساب claude.ai.</p>
+  <p class="note">تصميم وإعداد: فني مختبر / فهد محمد الجبالي</p>
+</div>
+<script>
+{
+  const APP_URL = 'https://claude.ai/artifact/87W4CrEd5a8wGXq6k2gXnU';
+  const P = (window.Capacitor && window.Capacitor.Plugins) || {};
+  const show = () => { document.getElementById('loading').classList.add('hidden'); document.getElementById('actions').classList.remove('hidden'); };
+  async function openApp(){
+    try {
+      if (P.Browser) { await P.Browser.open({url: APP_URL, toolbarColor: '#0b5040', presentationStyle: 'fullscreen'}); return; }
+    } catch(e) {}
+    window.open(APP_URL, '_system');   // احتياطي: المتصفح الافتراضي
+  }
+  document.getElementById('open').onclick = openApp;
+  document.getElementById('exit').onclick = () => { if (P.App) P.App.exitApp(); };
+  if (P.SplashScreen) P.SplashScreen.hide().catch(() => {});
+  if (P.App) P.App.addListener('backButton', () => P.App.exitApp());
+  // عند تشغيل التطبيق يفتح الصفحة المشتركة مباشرة؛ وعند الرجوع منها تظهر أزرار الفتح/الخروج
+  setTimeout(() => { openApp(); setTimeout(show, 1200); }, 400);
+}
+</script>
+</body>
+</html>
